@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Suji Swad</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<nav class="sidebar-menu" id="sidebar-menu">
+    <div class="sidebar-header">
+        <button class="close-btn" id="close-menu-btn" aria-label="Close menu">&times;</button>
+        <button class="search-toggle-btn" id="open-search-btn-sidebar" aria-label="Open search">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+    <div class="sidebar-nav">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="orders.html">Orders</a></li>
+            <li><a href="track.html">Track your order</a></li>
+            <li><a href="index.html#products">Products</a></li>
+          <li><a href="return.html">Return Policy</a></li>
+           <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+          <li><a href="shipping.html">Shipping Policy</a></li>
+       <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+    </div>
+    <div class="sidebar-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+</nav>
+<!-- Search Sidebar -->
+<div class="search-sidebar-overlay" id="search-sidebar-overlay"></div>
+<div class="search-sidebar" id="search-sidebar">
+    <div class="search-sidebar-header">
+        <h2>SEARCH OUR SITE</h2>
+        <button class="search-sidebar-close" id="search-sidebar-close" aria-label="Close search">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="search-sidebar-content">
+        <div class="search-input-wrapper">
+            <input type="search" id="search-sidebar-input" class="search-sidebar-input" placeholder="search" aria-label="Search products">
+            <button type="button" class="search-sidebar-submit" id="search-sidebar-submit" aria-label="Search">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        
+        <div class="search-history-section">
+            <div class="search-history-header">
+                <h3><i class="fas fa-clock"></i> Recent Searches</h3>
+                <button class="clear-history-btn" id="clear-history-btn" title="Clear all">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div class="search-history-list" id="search-sidebar-history-list"></div>
+        </div>
+        
+        <div class="search-results-section" id="search-results-section" style="display: none;">
+            <div class="search-results-list" id="search-sidebar-results-list"></div>
+            <div class="search-no-results" id="search-sidebar-no-results" style="display: none;">
+                <i class="fas fa-search"></i>
+                <p>No products found</p>
+                <span>Try a different search term</span>
+            </div>
+        </div>
+    </div>
+</div>
+<header class="foxtale-style-header">
+    <div class="header-top-line"></div>
+    <div class="header-container">
+        <div class="header-left">
+            <button class="menu-toggle-btn" id="open-menu-btn" aria-label="Open menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.html" class="logo">
+                <img src="https://raw.githubusercontent.com/sankumardeep/website_pic/main/11zon_cropped.png" alt="Suji Swad Logo">
+            </a>
+        </div>
+        
+        <nav class="header-nav">
+            <a href="index.html#products" class="nav-link">Products <i class="fas fa-chevron-down"></i></a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        
+        <div class="header-right">
+            <div class="account-section" id="account-section">
+                <a href="login.html" class="account-icon-btn" id="account-link">
+                    <i class="fas fa-user"></i>
+                </a>
+                <div class="profile-dropdown" id="profile-dropdown" style="display: none;">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profile-avatar">
+                            <span id="profile-initial">U</span>
+                        </div>
+                        <div class="profile-info">
+                            <span class="profile-name" id="profile-name">User</span>
+                            <span class="profile-email" id="profile-email">user@example.com</span>
+                        </div>
+                    </div>
+                    <div class="profile-menu">
+                        <a href="#" class="profile-menu-item">
+                            <i class="fas fa-user"></i>
+                            <span data-i18n="myAccount">My Account</span>
+                        </a>
+                        <a href="#" class="profile-menu-item">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span data-i18n="myOrders">My Orders</span>
+                        </a>
+                        <a href="#" class="profile-menu-item" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-i18n="logout">Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="cart.html" class="cart-icon-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="header-cart-badge">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+    <main class="cart-page-container">
+        <div class="cart-header">
+            <div class="cart-title-section">
+                <h2><i class="fas fa-shopping-bag"></i> Your Cart</h2>
+                <p class="cart-subtitle" id="cart-item-count">2 items</p>
+            </div>
+            <a href="index.html" class="continue-shopping">
+                <i class="fas fa-arrow-left"></i>
+                <span>Continue Shopping</span>
+            </a>
+        </div>
+
+        <div class="cart-main-content">
+            <div class="cart-items-list">
+                <div class="cart-item-header">
+                    <span class="header-product">Product</span>
+                    <span class="header-quantity">Quantity</span>
+                    <span class="header-total">Total</span>
+                </div>
+
+                <div class="cart-items-container" id="cart-items-container">
+                    <!-- Cart items will be dynamically loaded here -->
+                </div>
+
+                <div class="empty-cart-message" id="empty-cart-message" style="display: none;">
+                    <div class="empty-cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Your cart is empty</h3>
+                    <p>Looks like you haven't added anything to your cart yet.</p>
+                    <a href="index.html" class="shop-now-btn">
+                        <i class="fas fa-shopping-bag"></i>
+                        Start Shopping
+                    </a>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-card">
+                    <h3 class="summary-title">
+                        <i class="fas fa-receipt"></i>
+                        Order Summary
+                    </h3>
+                    
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span class="subtotal-amount" id="subtotal-amount">Rs. 1,324.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span class="shipping-info">Calculated at checkout</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax</span>
+                            <span class="tax-info">Included</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total-row">
+                            <span>Total</span>
+                            <strong class="estimated-total" id="estimated-total">Rs. 1,324.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="delivery-details-section-modern">
+                        <h4 class="delivery-details-title-modern">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Delivery Address
+                        </h4>
+                        <div id="delivery-summary-modern">
+                            <div class="delivery-summary-content" id="delivery-summary-content">
+                                <div class="no-address-state" id="no-address-state">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <p>No delivery address added yet</p>
+                                    <button class="btn-add-address" id="edit-delivery-btn" type="button">
+                                        <i class="fas fa-plus"></i>
+                                        Add Delivery Address
+                                    </button>
+                                </div>
+                                <div class="address-display" id="address-display" style="display: none;">
+                                    <div class="address-card-display">
+                                        <div class="address-header-display">
+                                            <span class="address-type-badge" id="address-type-badge">Home</span>
+                                            <button class="btn-edit-address" id="btn-edit-address-display" type="button">
+                                                <i class="fas fa-edit"></i>
+                                                Edit
+                                            </button>
+                                        </div>
+                                        <div class="address-details-display" id="address-details-display">
+                                            <!-- Address will be displayed here -->
+                                        </div>
+                                    </div>
+                                    <button class="btn-change-address" id="choose-saved-address-btn" type="button">
+                                        <i class="fas fa-exchange-alt"></i>
+                                        Change Address
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="summary-note">
+                        <i class="fas fa-info-circle"></i>
+                        Taxes, discounts and shipping calculated at checkout.
+                    </p>
+                    
+                    <button class="checkout-button" type="button" id="checkout-btn">
+                        <span>Proceed to Checkout</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <!-- Checkout Confirmation Modal -->
+                    <div class="checkout-modal-overlay" id="checkout-modal-overlay"></div>
+                    <div class="checkout-modal" id="checkout-modal">
+                        <div class="checkout-modal-content">
+                            <div class="checkout-success-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h2>Order Confirmed!</h2>
+                            <p class="checkout-message">Your order has been placed successfully.</p>
+                            <div class="order-summary-modal" id="order-summary-modal">
+                                <!-- Order summary will be inserted here -->
+                            </div>
+                            <div class="checkout-modal-actions">
+                                <a href="orders.html" class="view-orders-btn">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    View Orders
+                                </a>
+                                <button class="continue-shopping-btn" id="continue-shopping-btn">
+                                    <i class="fas fa-home"></i>
+                                    Continue Shopping
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <p class="payment-text">We Accept</p>
+                        <div class="payment-options">
+                            <div class="payment-option" data-payment="upi" id="upi-option">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>UPI</span>
+                            </div>
+                            <div class="payment-option" data-payment="debit" id="debit-option">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Debit Card</span>
+                            </div>
+                            <div class="payment-option" data-payment="cod" id="cod-option">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>Cash on Delivery</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Payment Method Modals -->
+    <div class="payment-modal" id="payment-modal">
+        <div class="payment-modal-content">
+            <button class="payment-modal-close" id="payment-modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="payment-modal-header">
+                <h3 id="payment-modal-title">Payment Details</h3>
+            </div>
+            <div class="payment-modal-body" id="payment-modal-body">
+                <!-- Payment form will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Delivery Details Modal - Professional Design -->
+    <div class="delivery-modal-modern" id="delivery-modal">
+        <div class="delivery-modal-overlay" id="delivery-modal-overlay"></div>
+        <div class="delivery-modal-content-modern">
+            <div class="delivery-modal-header-modern">
+                <h3>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Delivery Address
+                </h3>
+                <button class="delivery-modal-close-modern" id="delivery-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="delivery-modal-tabs">
+                <button class="delivery-tab active" data-tab="new">Add New Address</button>
+                <button class="delivery-tab" data-tab="saved" id="saved-addresses-tab">Saved Addresses (<span id="saved-count">0</span>)</button>
+            </div>
+            
+            <div class="delivery-modal-body-modern">
+                <!-- New Address Form -->
+                <div class="delivery-tab-content active" id="new-address-tab">
+                    <form id="delivery-details-form" class="delivery-form-modern">
+                        <div class="form-group-modern">
+                            <label for="address-type">Address Type</label>
+                            <div class="address-type-selector">
+                                <label class="address-type-option">
+                                    <input type="radio" name="addressType" value="home" checked>
+                                    <i class="fas fa-home"></i>
+                                    <span>Home</span>
+                                </label>
+                                <label class="address-type-option">
+                                    <input type="radio" name="addressType" value="work">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span>Work</span>
+                                </label>
+                                <label class="address-type-option">
+                                    <input type="radio" name="addressType" value="other">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Other</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row-modern">
+                            <div class="form-group-modern">
+                                <label for="full-name">Full Name *</label>
+                                <input type="text" id="full-name" name="fullName" required placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group-modern">
+                                <label for="phone-number">Phone Number *</label>
+                                <input type="tel" id="phone-number" name="phoneNumber" required placeholder="+91 98765 43210" pattern="[0-9+\s-]{10,}">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-modern">
+                            <label for="email-address">Email Address (Optional)</label>
+                            <input type="email" id="email-address" name="emailAddress" placeholder="your.email@example.com">
+                        </div>
+                        
+                        <div class="form-group-modern">
+                            <label for="pincode">Pincode *</label>
+                            <input type="text" id="pincode" name="pincode" required placeholder="123456" pattern="[0-9]{6}" maxlength="6">
+                            <button type="button" class="btn-locate" id="locate-address-btn">
+                                <i class="fas fa-crosshairs"></i>
+                                Locate Me
+                            </button>
+                        </div>
+                        
+                        <div class="form-group-modern">
+                            <label for="address-line1">Flat, House No., Building, Company, Apartment *</label>
+                            <input type="text" id="address-line1" name="addressLine1" required placeholder="House/Flat No., Building Name">
+                        </div>
+                        
+                        <div class="form-group-modern">
+                            <label for="address-line2">Area, Street, Sector, Village</label>
+                            <input type="text" id="address-line2" name="addressLine2" placeholder="Street, Area, Colony">
+                        </div>
+                        
+                        <div class="form-row-modern">
+                            <div class="form-group-modern">
+                                <label for="landmark">Landmark (Optional)</label>
+                                <input type="text" id="landmark" name="landmark" placeholder="Near XYZ Building">
+                            </div>
+                            <div class="form-group-modern">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" name="city" required placeholder="City">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row-modern">
+                            <div class="form-group-modern">
+                                <label for="state">State *</label>
+                                <input type="text" id="state" name="state" required placeholder="State">
+                            </div>
+                            <div class="form-group-modern">
+                                <label for="country">Country *</label>
+                                <input type="text" id="country" name="country" required value="India" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-modern">
+                            <label class="save-address-checkbox">
+                                <input type="checkbox" id="save-address" name="saveAddress" checked>
+                                <span>Save this address for future orders</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group-modern">
+                            <label for="special-instructions" class="instructions-label">
+                                <i class="fas fa-sticky-note"></i>
+                                Delivery Instructions (Optional)
+                            </label>
+                            <textarea id="special-instructions" name="specialInstructions" rows="3" placeholder="e.g., Leave at door, Call before delivery, etc."></textarea>
+                        </div>
+                        
+                        <div class="delivery-form-actions">
+                            <button type="button" class="btn-cancel-modern" id="delivery-modal-cancel">Cancel</button>
+                            <button type="submit" class="btn-save-address-modern" id="delivery-modal-save">
+                                <i class="fas fa-check"></i>
+                                Save & Continue
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Saved Addresses List -->
+                <div class="delivery-tab-content" id="saved-addresses-tab-content">
+                    <div class="saved-addresses-list" id="saved-addresses-list">
+                        <!-- Saved addresses will be loaded here -->
+                    </div>
+                    <div class="no-saved-addresses" id="no-saved-addresses">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>No saved addresses yet</p>
+                        <button type="button" class="btn-add-first-address" onclick="document.querySelector('.delivery-tab[data-tab=\"new\"]').click()">
+                            Add Your First Address
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>Suji Swad</h4>
+                <p>Authentic and pure products delivered to your doorstep. Experience the true taste of tradition.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                  <li><a href="track.html">Track Order</a></li>
+                  <li><a href="return.html">Return & Refund Policy</a></li>
+                   <li><a href="faq.html">FAQ</a></li>
+                  <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Get in Touch</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Your Address, City, State 12345, India.</li>
+                    <li><i class="fas fa-phone"></i> +91 80123 45678</li>
+                    <li><a href="#">contact@sujiswad.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Suji Swad. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+<script src="auth-manager.js"></script>
+<script src="cart-manager.js"></script>
+<script src="order-manager.js"></script>
+<script src="translations.js"></script>
+<script src="main.js"></script>
+<script src="cart.js"></script>
+<script src="payment-modals.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

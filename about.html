@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Suji Swad Premium Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="premium-ui.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstapi.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background: #F8FAFC;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(135deg, #FF6B35, #004E89);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+
+        .about-hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Main Container */
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        .about-section {
+            margin: 80px 0;
+            padding: 60px 0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .about-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            color: #0F172A;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: #64748B;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Mission Section */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .mission-content h3 {
+            font-size: 28px;
+            color: #0F172A;
+            margin-bottom: 24px;
+        }
+
+        .mission-content p {
+            color: #475569;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .mission-values {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .value-item {
+            display: flex;
+            gap: 16px;
+        }
+
+        .value-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FF6B35, #E55100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .value-text h4 {
+            color: #0F172A;
+            margin-bottom: 4px;
+        }
+
+        .value-text p {
+            color: #64748B;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .mission-image {
+            background: linear-gradient(135deg, #FF6B35, #1AC8ED);
+            border-radius: 12px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 80px;
+        }
+
+        /* Quality Section */
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .quality-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .quality-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .quality-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .quality-card h3 {
+            color: #0F172A;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .quality-card p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: #FF6B35;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        /* Why Choose Section */
+        .why-choose-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .why-item {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #FF6B35;
+        }
+
+        .why-item h3 {
+            color: #0F172A;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .why-item p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .team-member-image {
+            background: linear-gradient(135deg, #FF6B35, #1AC8ED);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 80px;
+        }
+
+        .team-member-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .team-member h3 {
+            color: #0F172A;
+            margin-bottom: 4px;
+        }
+
+        .team-member p {
+            color: #64748B;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* CTA Section */
+        .about-cta {
+            background: linear-gradient(135deg, #FF6B35, #E55100);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin: 80px 0;
+        }
+
+        .about-cta h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .about-cta p {
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 12px 32px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background: white;
+            color: #FF6B35;
+        }
+
+        .cta-btn-primary {
+            background: white;
+            color: #FF6B35;
+            border-color: white;
+        }
+
+        .cta-btn-primary:hover {
+            background: #FF6B35;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 32px;
+            }
+
+            .section-header h2 {
+                font-size: 24px;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .mission-image {
+                height: 250px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1 class="logo">🍽️ Suji Swad</h1>
+        </div>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="orders.html" class="nav-link">Orders</a>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge">0</span>
+            </div>
+            <div class="profile-menu-trigger">
+                <div class="profile-icon">👤</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="about-container">
+            <h1>About Suji Swad</h1>
+            <p>Delivering happiness, one meal at a time. Premium food delivery service trusted by millions.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="about-container">
+        <!-- Mission Section -->
+        <section class="about-section">
+            <div class="mission-grid">
+                <div class="mission-content">
+                    <h2>Our Mission</h2>
+                    <p>At Suji Swad, we believe that great food brings people together. Our mission is to connect food lovers with their favorite restaurants and cuisines, making quality meals accessible to everyone at the click of a button.</p>
+                    
+                    <div class="mission-values">
+                        <div class="value-item">
+                            <div class="value-icon">⚡</div>
+                            <div class="value-text">
+                                <h4>Lightning Fast Delivery</h4>
+                                <p>Average delivery time under 30 minutes with real-time tracking</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">✨</div>
+                            <div class="value-text">
+                                <h4>Premium Quality</h4>
+                                <p>Partner only with the best restaurants and food brands</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🛡️</div>
+                            <div class="value-text">
+                                <h4>Food Safety First</h4>
+                                <p>Rigorous hygiene checks and quality assurance at every step</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mission-image">🚀</div>
+            </div>
+        </section>
+
+        <!-- Quality Standards Section -->
+        <section class="about-section">
+            <div class="section-header">
+                <h2>Our Quality Promise</h2>
+                <p>We maintain the highest standards in food delivery to ensure your meals arrive fresh, safe, and delicious</p>
+            </div>
+
+            <div class="quality-grid">
+                <div class="quality-card">
+                    <div class="quality-icon">🏥</div>
+                    <h3>Hygiene Certified</h3>
+                    <p>All partner restaurants are certified and regularly inspected. Delivery personnel follow strict hygiene protocols.</p>
+                </div>
+                <div class="quality-card">
+                    <div class="quality-icon">🌡️</div>
+                    <h3>Temperature Control</h3>
+                    <p>Hot foods stay hot. Cold foods stay cold. Insulated packaging maintains perfect temperature during transit.</p>
+                </div>
+                <div class="quality-card">
+                    <div class="quality-icon">⏱️</div>
+                    <h3>Freshness Guarantee</h3>
+                    <p>Orders prepared fresh after confirmation. Direct route delivery means your food reaches you at peak freshness.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="about-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Partner Restaurants</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100K+</div>
+                    <div class="stat-label">Orders Delivered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.8★</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="about-section">
+            <div class="section-header">
+                <h2>Why Choose Suji Swad?</h2>
+                <p>Here's what makes us different from the rest</p>
+            </div>
+
+            <div class="why-choose-list">
+                <div class="why-item">
+                    <h3>🎯 Curated Selection</h3>
+                    <p>Only the best restaurants make it to our platform. We personally verify quality and service standards.</p>
+                </div>
+                <div class="why-item">
+                    <h3>💳 Flexible Payments</h3>
+                    <p>Pay with credit cards, debit cards, digital wallets, or cash on delivery. Complete control is yours.</p>
+                </div>
+                <div class="why-item">
+                    <h3>🎁 Exclusive Offers</h3>
+                    <p>Daily deals, special discounts, and loyalty rewards exclusive to Suji Swad members.</p>
+                </div>
+                <div class="why-item">
+                    <h3>🔒 Secure & Safe</h3>
+                    <p>End-to-end encrypted payments, verified delivery personnel, and insurance on every order.</p>
+                </div>
+                <div class="why-item">
+                    <h3>📱 Smart Technology</h3>
+                    <p>Real-time tracking, AI-powered recommendations, and one-click reordering of your favorites.</p>
+                </div>
+                <div class="why-item">
+                    <h3>👥 24/7 Support</h3>
+                    <p>Dedicated customer support available round the clock to help with any issues or concerns.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership Section -->
+        <section class="about-section">
+            <div class="section-header">
+                <h2>Meet Our Leadership</h2>
+                <p>Passionate about food and dedicated to service excellence</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-member-image">👨‍💼</div>
+                    <div class="team-member-info">
+                        <h3>Rajesh Kumar</h3>
+                        <p>Founder & CEO</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">👩‍💼</div>
+                    <div class="team-member-info">
+                        <h3>Priya Sharma</h3>
+                        <p>COO</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">👨‍💻</div>
+                    <div class="team-member-info">
+                        <h3>Arjun Patel</h3>
+                        <p>CTO</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">👩‍🍳</div>
+                    <div class="team-member-info">
+                        <h3>Anjali Singh</h3>
+                        <p>Food Quality Lead</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="about-cta">
+            <h2>Ready to Experience Suji Swad?</h2>
+            <p>Join thousands of happy customers enjoying delicious meals delivered to their doorstep</p>
+            <div class="cta-buttons">
+                <button class="cta-btn cta-btn-primary" onclick="window.location.href='index.html'">
+                    Order Now
+                </button>
+                <button class="cta-btn" onclick="window.location.href='contact.html'">
+                    Get In Touch
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: #0F172A; color: white; padding: 40px 20px; text-align: center; margin-top: 60px;">
+        <p>&copy; 2024 Suji Swad. All rights reserved. | <a href="privacy.html" style="color: #FF6B35;">Privacy Policy</a> | <a href="terms.html" style="color: #FF6B35;">Terms of Service</a></p>
+    </footer>
+
+    <script src="user-system.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

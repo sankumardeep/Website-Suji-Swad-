@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Suji Swad</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="premium-ui.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstapi.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background: #F8FAFC;
+        }
+
+        .checkout-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .checkout-main {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .checkout-sidebar {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .checkout-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .checkout-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: 20px;
+        }
+
+        .section-title i {
+            font-size: 24px;
+            color: #FF6B35;
+        }
+
+        /* Address Selection */
+        .addresses-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .address-option {
+            padding: 16px;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .address-option:hover {
+            border-color: #FF6B35;
+            background: #FFF5F0;
+        }
+
+        .address-option.selected {
+            border-color: #FF6B35;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(255, 107, 53, 0.02));
+        }
+
+        .address-option input[type="radio"] {
+            margin-top: 4px;
+        }
+
+        .address-details {
+            flex: 1;
+        }
+
+        .address-label {
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: 4px;
+        }
+
+        .address-text {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            padding: 16px;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .payment-method:hover {
+            border-color: #FF6B35;
+            background: #FFF5F0;
+        }
+
+        .payment-method.selected {
+            border-color: #FF6B35;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(255, 107, 53, 0.02));
+        }
+
+        .payment-method input[type="radio"] {
+            display: none;
+        }
+
+        .payment-icon {
+            font-size: 24px;
+        }
+
+        .payment-label {
+            font-weight: 600;
+            color: #0F172A;
+            font-size: 14px;
+        }
+
+        /* Promo Code */
+        .promo-section {
+            display: flex;
+            gap: 8px;
+        }
+
+        .promo-section input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .promo-section button {
+            padding: 10px 16px;
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #64748B;
+            transition: all 0.3s ease;
+        }
+
+        .promo-section button:hover {
+            background: #E2E8F0;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: #F8FAFC;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .summary-item.total {
+            font-weight: 700;
+            color: #0F172A;
+            font-size: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .summary-item.total .amount {
+            color: #FF6B35;
+        }
+
+        /* Order Items */
+        .order-items {
+            margin-bottom: 24px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #0F172A;
+        }
+
+        .item-qty {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: #FF6B35;
+        }
+
+        /* Buttons */
+        .btn-checkout {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #FF6B35, #E55100);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-checkout:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-back {
+            width: 100%;
+            padding: 14px;
+            background: #F1F5F9;
+            color: #64748B;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-back:hover {
+            background: #E2E8F0;
+        }
+
+        /* Delivery Time */
+        .delivery-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(26, 200, 237, 0.1), rgba(255, 107, 53, 0.1));
+            border-radius: 8px;
+            color: #0F172A;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .delivery-info i {
+            color: #FF6B35;
+            font-size: 18px;
+        }
+
+        /* Empty Cart */
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-cart i {
+            font-size: 64px;
+            color: #CBD5E1;
+            margin-bottom: 16px;
+        }
+
+        .empty-cart h2 {
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .empty-cart p {
+            color: #94A3B8;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1 class="logo">🍽️ Suji Swad</h1>
+        </div>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">Home</a>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="checkout-container">
+        <!-- Main Checkout Form -->
+        <div class="checkout-main">
+            <!-- Address Selection -->
+            <div class="checkout-section">
+                <div class="section-title">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Delivery Address
+                </div>
+
+                <div id="addresses-list"></div>
+
+                <button class="btn-edit" onclick="window.location.href='addresses.html'" style="width: 100%; margin-top: 12px;">
+                    <i class="fas fa-plus"></i> Add New Address
+                </button>
+            </div>
+
+            <!-- Special Instructions -->
+            <div class="checkout-section">
+                <div class="section-title">
+                    <i class="fas fa-sticky-note"></i>
+                    Special Instructions
+                </div>
+                <textarea id="special-instructions" placeholder="e.g., Ring doorbell twice, Leave at door, No onions..." 
+                    style="width: 100%; padding: 10px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 14px; height: 80px; font-family: inherit;"></textarea>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="checkout-section">
+                <div class="section-title">
+                    <i class="fas fa-credit-card"></i>
+                    Payment Method
+                </div>
+
+                <div class="payment-methods">
+                    <label class="payment-method selected">
+                        <input type="radio" name="payment" value="cod" checked>
+                        <div class="payment-icon">💵</div>
+                        <div class="payment-label">Cash on Delivery</div>
+                    </label>
+                    <label class="payment-method">
+                        <input type="radio" name="payment" value="upi">
+                        <div class="payment-icon">📱</div>
+                        <div class="payment-label">UPI</div>
+                    </label>
+                    <label class="payment-method">
+                        <input type="radio" name="payment" value="card">
+                        <div class="payment-icon">💳</div>
+                        <div class="payment-label">Credit Card</div>
+                    </label>
+                    <label class="payment-method">
+                        <input type="radio" name="payment" value="wallet">
+                        <div class="payment-icon">👛</div>
+                        <div class="payment-label">Digital Wallet</div>
+                    </label>
+                </div>
+
+                <div class="delivery-info">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Your payment is secure and encrypted</span>
+                </div>
+            </div>
+
+            <!-- Promo Code -->
+            <div class="checkout-section">
+                <div class="section-title">
+                    <i class="fas fa-ticket-alt"></i>
+                    Promo Code
+                </div>
+
+                <div class="promo-section">
+                    <input type="text" id="promo-code" placeholder="Enter promo code">
+                    <button onclick="applyPromo()">Apply</button>
+                </div>
+                <p id="promo-message" style="color: #64748B; font-size: 12px; margin-top: 8px;"></p>
+            </div>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <div class="checkout-sidebar">
+            <div class="section-title" style="margin-bottom: 24px;">
+                <i class="fas fa-receipt"></i>
+                Order Summary
+            </div>
+
+            <div id="order-items"></div>
+
+            <div class="order-summary">
+                <div class="summary-item">
+                    <span>Subtotal</span>
+                    <span>₹<span id="subtotal">0</span></span>
+                </div>
+                <div class="summary-item">
+                    <span>Taxes & Charges</span>
+                    <span>₹<span id="tax">0</span></span>
+                </div>
+                <div class="summary-item">
+                    <span>Delivery Fee</span>
+                    <span id="delivery-fee-label">₹<span id="delivery-fee">40</span></span>
+                </div>
+                <div class="summary-item">
+                    <span>Discount</span>
+                    <span style="color: #10B981;">-₹<span id="discount">0</span></span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total</span>
+                    <span class="amount">₹<span id="total">0</span></span>
+                </div>
+            </div>
+
+            <button class="btn-checkout" onclick="placeOrder()">
+                <i class="fas fa-check-circle"></i> Place Order
+            </button>
+            <button class="btn-back" onclick="window.location.href='cart.html'">
+                Back to Cart
+            </button>
+        </div>
+    </div>
+
+    <script src="user-system.js"></script>
+    <script>
+        let selectedAddressId = null;
+        let selectedPayment = 'cod';
+        let promoDiscount = 0;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!userSystem.isLoggedIn()) {
+                window.location.href = 'login-new.html';
+                return;
+            }
+
+            loadAddresses();
+            loadOrderSummary();
+            setupPaymentListeners();
+        });
+
+        function loadAddresses() {
+            const user = userSystem.getCurrentUser();
+            const addresses = user?.addresses || [];
+            const container = document.getElementById('addresses-list');
+
+            if (addresses.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>No saved addresses. Please add one first.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = addresses.map((addr, idx) => `
+                <label class="address-option ${idx === 0 ? 'selected' : ''}" onclick="selectAddress('${addr.id}', this)">
+                    <input type="radio" name="address" value="${addr.id}" ${idx === 0 ? 'checked' : ''}>
+                    <div class="address-details">
+                        <div class="address-label">
+                            ${addr.label}
+                            ${addr.isDefault ? '<span style="color: #FF6B35; font-size: 12px;">(Default)</span>' : ''}
+                        </div>
+                        <div class="address-text">
+                            ${addr.street}<br>
+                            ${addr.city} - ${addr.pincode}<br>
+                            📞 ${addr.phone}
+                        </div>
+                    </div>
+                </label>
+            `).join('');
+
+            if (addresses.length > 0) {
+                selectedAddressId = addresses[0].id;
+            }
+        }
+
+        function selectAddress(addressId, element) {
+            selectedAddressId = addressId;
+            document.querySelectorAll('.address-option').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function setupPaymentListeners() {
+            document.querySelectorAll('input[name="payment"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    selectedPayment = e.target.value;
+                    document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('selected'));
+                    e.target.closest('.payment-method').classList.add('selected');
+                });
+            });
+        }
+
+        function loadOrderSummary() {
+            const cart = userSystem.getCart();
+            const itemsContainer = document.getElementById('order-items');
+
+            if (cart.length === 0) {
+                document.querySelector('.checkout-container').innerHTML = `
+                    <div class="empty-cart" style="grid-column: 1/-1;">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h2>Your Cart is Empty</h2>
+                        <p>Add some delicious items to your cart</p>
+                        <button class="btn-edit" onclick="window.location.href='index.html'">Continue Shopping</button>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            cart.forEach(item => {
+                html += `
+                    <div class="order-item">
+                        <div>
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-qty">Qty: ${item.quantity}</div>
+                        </div>
+                        <div class="item-price">₹${(item.price * item.quantity).toFixed(2)}</div>
+                    </div>
+                `;
+            });
+
+            itemsContainer.innerHTML = html;
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const cart = userSystem.getCart();
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = Math.round(subtotal * 0.05); // 5% tax
+            const deliveryFee = subtotal > 500 ? 0 : 40;
+            const discount = promoDiscount;
+            const total = subtotal + tax + deliveryFee - discount;
+
+            document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+            document.getElementById('tax').textContent = tax.toFixed(2);
+            document.getElementById('delivery-fee').textContent = deliveryFee.toFixed(2);
+            document.getElementById('discount').textContent = discount.toFixed(2);
+            document.getElementById('total').textContent = total.toFixed(2);
+
+            if (deliveryFee === 0) {
+                document.getElementById('delivery-fee-label').innerHTML = '<span style="color: #10B981;">Free</span>';
+            }
+        }
+
+        function applyPromo() {
+            const promoCode = document.getElementById('promo-code').value.trim().toUpperCase();
+            const message = document.getElementById('promo-message');
+            const cart = userSystem.getCart();
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            promoDiscount = 0;
+
+            if (!promoCode) {
+                message.textContent = '';
+                calculateTotal();
+                return;
+            }
+
+            // Sample promo codes
+            const promoCodes = {
+                'WELCOME': { discount: 100, message: '₹100 discount applied!' },
+                'SAVE20': { discount: Math.round(subtotal * 0.2), message: '20% discount applied!' },
+                'SUJI50': { discount: 50, message: '₹50 discount applied!' }
+            };
+
+            if (promoCodes[promoCode]) {
+                promoDiscount = promoCodes[promoCode].discount;
+                message.textContent = '✅ ' + promoCodes[promoCode].message;
+                message.style.color = '#10B981';
+            } else {
+                message.textContent = '❌ Invalid promo code';
+                message.style.color = '#EF4444';
+            }
+
+            calculateTotal();
+        }
+
+        async function placeOrder() {
+            if (!selectedAddressId) {
+                userSystem.showNotification('Please select a delivery address', 'error');
+                return;
+            }
+
+            const cart = userSystem.getCart();
+            if (cart.length === 0) {
+                userSystem.showNotification('Your cart is empty', 'error');
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = Math.round(subtotal * 0.05);
+            const deliveryFee = subtotal > 500 ? 0 : 40;
+            const total = subtotal + tax + deliveryFee - promoDiscount;
+
+            const orderData = {
+                addressId: selectedAddressId,
+                paymentMethod: selectedPayment,
+                items: cart,
+                specialInstructions: document.getElementById('special-instructions').value,
+                subtotal: subtotal,
+                tax: tax,
+                deliveryFee: deliveryFee,
+                discount: promoDiscount,
+                total: total
+            };
+
+            const success = await userSystem.placeOrder(orderData);
+
+            if (success) {
+                // Clear cart
+                userSystem.clearCart();
+                
+                setTimeout(() => {
+                    window.location.href = 'order-success.html';
+                }, 1500);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suji Swad - Premium Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="premium-ui.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<nav class="sidebar-menu" id="sidebar-menu">
+    <div class="sidebar-header">
+        <button class="close-btn" id="close-menu-btn" aria-label="Close menu">&times;</button>
+        <button class="search-toggle-btn" id="open-search-btn-sidebar" aria-label="Open search">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+    <div class="sidebar-nav">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="orders.html">Orders</a></li>
+           <li><a href="track.html">Track your order</a></li>
+            <li><a href="index.html#products">Products</a></li>
+           <li><a href="return.html">Return Policy</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+         <li><a href="shipping.html">Shipping Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+    </div>
+    <div class="sidebar-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+</nav>
+<!-- Search Sidebar -->
+<div class="search-sidebar-overlay" id="search-sidebar-overlay"></div>
+<div class="search-sidebar" id="search-sidebar">
+    <div class="search-sidebar-header">
+        <h2>SEARCH OUR SITE</h2>
+        <button class="search-sidebar-close" id="search-sidebar-close" aria-label="Close search">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="search-sidebar-content">
+        <div class="search-input-wrapper">
+            <input type="search" id="search-sidebar-input" class="search-sidebar-input" placeholder="search" aria-label="Search products">
+            <button type="button" class="search-sidebar-submit" id="search-sidebar-submit" aria-label="Search">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        
+        <div class="search-history-section">
+            <div class="search-history-header">
+                <h3><i class="fas fa-clock"></i> Recent Searches</h3>
+                <button class="clear-history-btn" id="clear-history-btn" title="Clear all">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div class="search-history-list" id="search-sidebar-history-list"></div>
+        </div>
+        
+        <div class="search-results-section" id="search-results-section" style="display: none;">
+            <div class="search-results-list" id="search-sidebar-results-list"></div>
+            <div class="search-no-results" id="search-sidebar-no-results" style="display: none;">
+                <i class="fas fa-search"></i>
+                <p>No products found</p>
+                <span>Try a different search term</span>
+            </div>
+        </div>
+    </div>
+</div>
+<header class="foxtale-style-header">
+    <div class="header-top-line"></div>
+    <div class="header-container">
+        <div class="header-left">
+            <button class="menu-toggle-btn" id="open-menu-btn" aria-label="Open menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.html" class="logo">
+                <img src="https://raw.githubusercontent.com/sankumardeep/website_pic/main/11zon_cropped.png" alt="Suji Swad Logo">
+            </a>
+        </div>
+        
+        <nav class="header-nav">
+            <a href="index.html#products" class="nav-link">Products <i class="fas fa-chevron-down"></i></a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        
+        <div class="header-right">
+            <button class="search-icon-btn" id="open-search-btn" aria-label="Open search">
+                <i class="fas fa-search"></i>
+            </button>
+            
+            <div class="account-section" id="account-section">
+                <a href="login.html" class="account-icon-btn" id="account-link">
+                    <i class="fas fa-user"></i>
+                </a>
+                <div class="profile-dropdown" id="profile-dropdown" style="display: none;">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profile-avatar">
+                            <span id="profile-initial">U</span>
+                        </div>
+                        <div class="profile-info">
+                            <span class="profile-name" id="profile-name">User</span>
+                            <span class="profile-email" id="profile-email">user@example.com</span>
+                        </div>
+                    </div>
+                    <div class="profile-menu">
+                        <a href="orders.html" class="profile-menu-item">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span data-i18n="myOrders">My Orders</span>
+                        </a>
+                        <a href="track.html" class="profile-menu-item">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>Track Order</span>
+                        </a>
+                        <a href="#" class="profile-menu-item" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-i18n="logout">Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="cart.html" class="cart-icon-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="header-cart-badge">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+    <main>
+        <!-- Modern Hero Section -->
+        <section class="modern-hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge">Authentic & Fresh</span>
+                    <h1 class="hero-title">Experience the True Taste of Tradition</h1>
+                    <p class="hero-description">Handcrafted with love, using time-honored recipes passed down through generations. Every bite tells a story of authentic Indian flavors.</p>
+                    <div class="hero-actions">
+                        <a href="#products" class="btn-primary">Shop Now</a>
+                        <a href="about.html" class="btn-secondary">Our Story</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">10K+</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Natural Ingredients</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Cities Served</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-wrapper">
+                        <img src="https://cdn.jsdelivr.net/gh/sankumardeep/pesonal-pic@main/Gemini_Generated_Image_p95swlp95swlp95s.png" alt="Suji Swad Products">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="features-container">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick and reliable shipping to your doorstep</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Quality Assured</h3>
+                    <p>100% authentic and hygienic products</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Made with Love</h3>
+                    <p>Traditional recipes, modern standards</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>Hassle-free return policy</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="product-section">
+            <div class="section-header">
+                <span class="section-label">Our Collection</span>
+                <h2>Premium Products</h2>
+                <p class="section-description">Discover our range of authentic traditional snacks, crafted with care and premium ingredients</p>
+            </div>
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.jsdelivr.net/gh/sankumardeep/pesonal-pic@main/Gemini_Generated_Image_e77ohfe77ohfe77o.png" alt="Traditional Tikiya">
+                    </div>
+                    <h3>Traditional Suji Tikiya<br> (10 pieces)</br></h3>
+                    <p class="price">Rs. 225.00 <span class="original-price">Rs. 299.00</span></p>
+                    <a href="cart.html" class="add-to-cart-btn-link">
+                        <button type="button" class="add-to-cart-btn">Add to cart</button>
+                    </a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.jsdelivr.net/gh/sankumardeep/pesonal-pic@main/Screenshot%202025-11-09%20013216.png" alt="Jaggery Tikiya">
+                    </div>
+                    <h3>Jaggery Suji Tikiya<br> (10 pieces)</br></h3>
+                    <p class="price">Rs. 225.00 <span class="original-price">Rs. 299.00</span></p>
+                    <a href="cart.html" class="add-to-cart-btn-link">
+                        <button type="button" class="add-to-cart-btn">Add to cart</button>
+                    </a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.jsdelivr.net/gh/sankumardeep/pesonal-pic@main/Gemini_Generated_Image_e77ohfe77ohfe77o.png" alt="Gemini_Generated_Image_e77ohfe77ohfe77o">
+                    </div>
+                    <h3>Traditional Tikiya 3 Combo</h3>
+                    <p class="price">Rs. 649.00 <span class="original-price">Rs. 897.00</span></p>
+                    <a href="cart.html" class="add-to-cart-btn-link">
+                        <button type="button" class="add-to-cart-btn">Add to cart</button>
+                    </a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.jsdelivr.net/gh/sankumardeep/pesonal-pic@main/Screenshot%202025-11-09%20013216.png" alt="Mixed 3-Pack">
+                    </div>
+                    <h3> Jaggery Suji Tikiya 3 Combo</h3>
+                    <p class="price">Rs. 649.00 <span class="original-price">Rs. 897.00</span></p>
+                    <a href="cart.html" class="add-to-cart-btn-link">
+                        <button type="button" class="add-to-cart-btn">Add to cart</button>
+                    </a>
+                </div>
+
+                  <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.jsdelivr.net/gh/sankumardeep/pesonal-pic@main/Gemini_Generated_Image_sjh2prsjh2prsjh2.png" alt="Mixed 3-Pack">
+                    </div>
+                    <h3>Til ki tikiya<br> (10 pieces)</br></h3>
+                    <p class="price">Rs. 700.00 <span class="original-price">Rs. 900.00</span></p>
+                    <a href="cart.html" class="add-to-cart-btn-link">
+                        <button type="button" class="add-to-cart-btn">Add to cart</button>
+                    </a>
+                </div>
+                  <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.jsdelivr.net/gh/sankumardeep/pesonal-pic@main/1.avif" alt="Mixed 3-Pack">
+                    </div>
+                    <h3>Bajara ki Tikiya<br> (10 pieces)</br></h3>
+                    <p class="price">Rs. 500.00 <span class="original-price">Rs. 800.00</span></p>
+                    <a href="cart.html" class="add-to-cart-btn-link">
+                        <button type="button" class="add-to-cart-btn">Add to cart</button>
+                    </a>
+                </div>
+
+                  <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.jsdelivr.net/gh/sankumardeep/pesonal-pic@main/1.avif" alt="Mixed 3-Pack">
+                    </div>
+                    <h3>Bajara ki Tikiya 3 Combo</h3>
+                    <p class="price">Rs. 649.00 <span class="original-price">Rs. 897.00</span></p>
+                    <a href="cart.html" class="add-to-cart-btn-link">
+                        <button type="button" class="add-to-cart-btn">Add to cart</button>
+                    </a>
+                </div>
+                  <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.jsdelivr.net/gh/sankumardeep/pesonal-pic@main/Gemini_Generated_Image_sjh2prsjh2prsjh2.png" alt="Mixed 3-Pack">
+                    </div>
+                    <h3>Til ki Tikiya 3 Combo</h3>
+                    <p class="price">Rs. 649.00 <span class="original-price">Rs. 897.00</span></p>
+                    <a href="cart.html" class="add-to-cart-btn-link">
+                        <button type="button" class="add-to-cart-btn">Add to cart</button>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="section-header">
+                <span class="section-label">Testimonials</span>
+                <h2>What Our Customers Say</h2>
+                <p class="section-description">Real feedback from people who love our products</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Absolutely delicious! The taste reminds me of my grandmother's cooking. Fresh, authentic, and delivered on time."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div class="author-info">
+                            <span class="author-name">Priya Sharma</span>
+                            <span class="author-location">Delhi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Best quality tikiya I've ever had! The packaging is excellent and the product stays fresh. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div class="author-info">
+                            <span class="author-name">Rajesh Kumar</span>
+                            <span class="author-location">Mumbai</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Love the combo packs! Great value for money and perfect for gifting. The jaggery tikiya is my favorite!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <span class="author-name">Anita Patel</span>
+                            <span class="author-location">Ahmedabad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="why-choose-section">
+            <div class="section-header">
+                <span class="section-label">Why Choose Us</span>
+                <h2>Our Commitment to Excellence</h2>
+            </div>
+            <div class="values-grid-modern">
+                <div class="value-card-modern">
+                    <div class="value-icon-modern">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Authentic Recipes</h3>
+                    <p>Time-honored recipes passed down through generations, ensuring every bite is a genuine taste of heritage.</p>
+                </div>
+                <div class="value-card-modern">
+                    <div class="value-icon-modern">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Uncompromising Hygiene</h3>
+                    <p>Strictest hygiene standards from our kitchen to your home. Good taste begins with good health.</p>
+                </div>
+                <div class="value-card-modern">
+                    <div class="value-icon-modern">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>100% Natural</h3>
+                    <p>Premium ingredients, no artificial additives. Healthy snacking that's delicious and nutritious.</p>
+                </div>
+                <div class="value-card-modern">
+                    <div class="value-icon-modern">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Made with Love</h3>
+                    <p>Every product is handcrafted with care, bringing you the authentic flavors you remember.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story Section -->
+        <section class="story-section-modern">
+            <div class="story-container">
+                <div class="story-content-modern">
+                    <span class="story-label">Our Story</span>
+                    <h2>The Beginning of Suji Swad</h2>
+                    <p>The journey of <strong>Suji Swad</strong> began with a powerful, personal experience. Our founder's simple desire for a local, hygienic suji tikiya turned into a mission to bring authentic, safe, and delicious traditional snacks to everyone.</p>
+                    <p>This single incident sparked a powerful question: Why can't traditional snacks be both delicious and safe? Today, we're proud to answer that question with every product we create.</p>
+                    <a href="about.html" class="btn-outline">Read More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section-modern">
+            <div class="cta-container">
+                <h2>Ready to Experience Authentic Flavors?</h2>
+                <p>Join thousands of happy customers who trust Suji Swad for their traditional snack needs</p>
+                <div class="cta-buttons">
+                    <a href="#products" class="btn-primary-large">Shop Now</a>
+                    <a href="contact.html" class="btn-outline-large">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>Suji Swad</h4>
+                <p>Authentic and pure products delivered to your doorstep. Experience the true taste of tradition.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="track.html">Track Order</a></li>
+                   <li><a href="return.html">Return & Refund Policy</a></li>
+                   <li><a href="faq.html">FAQ</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                   <li><a href="about.html">Our Story</a></li>
+                  <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Get in Touch</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Agra Uttar Pradesh India.</li>
+                    <li><i class="fas fa-phone"></i> +91 7668532062</li>
+                    <li><a href="#">contact@sujiswad.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Suji Swad. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+<script src="auth-manager.js"></script>
+<script src="user-system.js"></script>
+<script src="cart-manager.js"></script>
+<script src="translations.js"></script>
+<script src="main.js"></script>
+<script src="chatbot.js"></script>
+<script>
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        userSystem.updateHeader();
+        userSystem.updateCartUI();
+    });
+</script>
+</body>
+</html>

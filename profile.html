@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Suji Swad</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="premium-ui.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background: #F8FAFC;
+        }
+
+        .profile-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .profile-header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex: 1;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #FF6B35, #E55100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            position: relative;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .avatar-upload {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #FF6B35;
+            border: 3px solid white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 12px;
+        }
+
+        .profile-details h2 {
+            font-size: 24px;
+            color: #0F172A;
+            margin-bottom: 4px;
+        }
+
+        .profile-details p {
+            color: #64748B;
+            margin-bottom: 8px;
+        }
+
+        .profile-details .email {
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-edit, .btn-logout {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #FF6B35, #E55100);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-logout {
+            background: #F1F5F9;
+            color: #64748B;
+        }
+
+        .btn-logout:hover {
+            background: #E2E8F0;
+        }
+
+        .profile-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .profile-tab {
+            padding: 12px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #64748B;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .profile-tab.active {
+            color: #FF6B35;
+            border-bottom-color: #FF6B35;
+        }
+
+        .profile-tab:hover {
+            color: #FF6B35;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .edit-form {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #1E293B;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #FF6B35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn-save, .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #FF6B35, #E55100);
+            color: white;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-cancel {
+            background: #F1F5F9;
+            color: #64748B;
+        }
+
+        .addresses-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .address-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #E2E8F0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .address-card:hover {
+            border-color: #FF6B35;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.1);
+        }
+
+        .address-card.default {
+            border-color: #FF6B35;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(26, 200, 237, 0.05));
+        }
+
+        .address-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #FF6B35;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .address-card h3 {
+            font-size: 16px;
+            color: #0F172A;
+            margin-bottom: 8px;
+            margin-top: 8px;
+        }
+
+        .address-card p {
+            color: #64748B;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .address-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #E2E8F0;
+            background: white;
+            color: #FF6B35;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-small:hover {
+            background: #FFF5F0;
+            border-color: #FF6B35;
+        }
+
+        .btn-small.danger {
+            color: #EF4444;
+            border-color: #FECACA;
+        }
+
+        .btn-small.danger:hover {
+            background: #FEE2E2;
+        }
+
+        .btn-add-address {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #FF6B35, #E55100);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add-address:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255, 107, 53, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            color: #CBD5E1;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #94A3B8;
+            margin-bottom: 24px;
+        }
+
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-info h3 {
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .order-info p {
+            color: #64748B;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .order-status {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-delivered {
+            background: #D1FAE5;
+            color: #047857;
+        }
+
+        .status-pending {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+
+        .status-cancelled {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-info {
+                flex-direction: column;
+            }
+
+            .profile-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .addresses-list {
+                grid-template-columns: 1fr;
+            }
+
+            .order-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .order-status {
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation bar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1 class="logo">🍽️ Suji Swad</h1>
+        </div>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="orders.html" class="nav-link">Orders</a>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge">0</span>
+            </div>
+            <div class="profile-menu-trigger">
+                <div class="profile-icon">👤</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-info">
+                <div class="profile-avatar" id="profileAvatar">
+                    <i class="fas fa-user"></i>
+                    <label class="avatar-upload" title="Upload Profile Picture">
+                        <i class="fas fa-camera"></i>
+                        <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                    </label>
+                </div>
+                <div class="profile-details">
+                    <h2 id="profileName">John Doe</h2>
+                    <p class="email" id="profileEmail">john@example.com</p>
+                    <p id="profilePhone">+91 98765 43210</p>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <button class="btn-edit" onclick="switchTab('edit')">Edit Profile</button>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="profile-tabs">
+            <button class="profile-tab active" onclick="switchTab('overview')">
+                <i class="fas fa-user-circle"></i> Overview
+            </button>
+            <button class="profile-tab" onclick="switchTab('edit')">
+                <i class="fas fa-edit"></i> Edit Profile
+            </button>
+            <button class="profile-tab" onclick="switchTab('addresses')">
+                <i class="fas fa-map-marker-alt"></i> Addresses
+            </button>
+            <button class="profile-tab" onclick="switchTab('orders')">
+                <i class="fas fa-box"></i> Orders
+            </button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div style="background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                <h3 style="color: #0F172A; margin-bottom: 16px;">Account Information</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <p style="color: #64748B; font-size: 14px; margin-bottom: 4px;">First Name</p>
+                        <p style="color: #0F172A; font-weight: 600;" id="displayFirstName">John</p>
+                    </div>
+                    <div>
+                        <p style="color: #64748B; font-size: 14px; margin-bottom: 4px;">Last Name</p>
+                        <p style="color: #0F172A; font-weight: 600;" id="displayLastName">Doe</p>
+                    </div>
+                    <div>
+                        <p style="color: #64748B; font-size: 14px; margin-bottom: 4px;">Email</p>
+                        <p style="color: #0F172A; font-weight: 600;" id="displayEmail">john@example.com</p>
+                    </div>
+                    <div>
+                        <p style="color: #64748B; font-size: 14px; margin-bottom: 4px;">Phone</p>
+                        <p style="color: #0F172A; font-weight: 600;" id="displayPhone">+91 98765 43210</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Profile Tab -->
+        <div id="edit" class="tab-content">
+            <form class="edit-form" id="edit-profile-form">
+                <h3 style="margin-bottom: 20px;">Edit Your Information</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="editFirstName">First Name</label>
+                        <input type="text" id="editFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editLastName">Last Name</label>
+                        <input type="text" id="editLastName">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email Address</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPhone">Phone Number</label>
+                    <input type="tel" id="editPhone" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Save Changes</button>
+                    <button type="button" class="btn-cancel" onclick="switchTab('overview')">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Addresses Tab -->
+        <div id="addresses" class="tab-content">
+            <button class="btn-add-address" onclick="showAddAddressForm()">
+                <i class="fas fa-plus"></i> Add New Address
+            </button>
+            <div id="address-form-container"></div>
+            <div id="addresses-list" class="addresses-list"></div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="orders" class="tab-content">
+            <div id="orders-list" class="orders-list"></div>
+        </div>
+    </div>
+
+    <script src="user-system.js"></script>
+    <script>
+        // Load profile data on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!userSystem.isLoggedIn()) {
+                window.location.href = 'login-new.html';
+                return;
+            }
+
+            const user = userSystem.getCurrentUser();
+            displayProfileData(user);
+            loadAddresses();
+            loadOrders();
+        });
+
+        function displayProfileData(user) {
+            if (!user) return;
+
+            // Update header
+            document.getElementById('profileName').textContent = `${user.firstName} ${user.lastName || ''}`;
+            document.getElementById('profileEmail').textContent = user.email;
+            document.getElementById('profilePhone').textContent = user.phone;
+
+            // Update overview
+            document.getElementById('displayFirstName').textContent = user.firstName;
+            document.getElementById('displayLastName').textContent = user.lastName || '-';
+            document.getElementById('displayEmail').textContent = user.email;
+            document.getElementById('displayPhone').textContent = user.phone;
+
+            // Update edit form
+            document.getElementById('editFirstName').value = user.firstName;
+            document.getElementById('editLastName').value = user.lastName || '';
+            document.getElementById('editEmail').value = user.email;
+            document.getElementById('editPhone').value = user.phone;
+
+            // Update avatar
+            if (user.profileImage) {
+                document.getElementById('profileAvatar').innerHTML = `<img src="${user.profileImage}" alt="Profile">`;
+            }
+        }
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.profile-tab').forEach(el => el.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.closest('.profile-tab').classList.add('active');
+        }
+
+        document.getElementById('edit-profile-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const updateSuccess = await userSystem.updateProfile({
+                firstName: document.getElementById('editFirstName').value,
+                lastName: document.getElementById('editLastName').value,
+                email: document.getElementById('editEmail').value,
+                phone: document.getElementById('editPhone').value
+            });
+
+            if (updateSuccess) {
+                const user = userSystem.getCurrentUser();
+                displayProfileData(user);
+                switchTab('overview');
+            }
+        });
+
+        document.getElementById('avatarInput').addEventListener('change', async (e) => {
+            if (e.target.files[0]) {
+                await userSystem.uploadProfileImage(e.target.files[0]);
+                const user = userSystem.getCurrentUser();
+                displayProfileData(user);
+            }
+        });
+
+        function showAddAddressForm() {
+            const formContainer = document.getElementById('address-form-container');
+            formContainer.innerHTML = `
+                <form class="edit-form" id="add-address-form" style="margin-bottom: 24px;">
+                    <h3 style="margin-bottom: 20px;">Add New Address</h3>
+                    <div class="form-group">
+                        <label for="addressLabel">Address Label</label>
+                        <input type="text" id="addressLabel" placeholder="Home, Office, Hostel" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="street">Street Address</label>
+                        <input type="text" id="street" placeholder="123 Main Street" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pincode">Pincode</label>
+                            <input type="text" id="pincode" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="checkbox" id="setDefault">
+                        <label for="setDefault" style="display: inline;">Set as default address</label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">Save Address</button>
+                        <button type="button" class="btn-cancel" onclick="document.getElementById('address-form-container').innerHTML=''">Cancel</button>
+                    </div>
+                </form>
+            `;
+
+            document.getElementById('add-address-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await userSystem.addAddress({
+                    label: document.getElementById('addressLabel').value,
+                    street: document.getElementById('street').value,
+                    city: document.getElementById('city').value,
+                    pincode: document.getElementById('pincode').value,
+                    phone: document.getElementById('phone').value,
+                    isDefault: document.getElementById('setDefault').checked
+                });
+                formContainer.innerHTML = '';
+                loadAddresses();
+            });
+        }
+
+        async function loadAddresses() {
+            const user = userSystem.getCurrentUser();
+            const addresses = user?.addresses || [];
+            const list = document.getElementById('addresses-list');
+
+            if (addresses.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>No Addresses Yet</h3>
+                        <p>Add your first delivery address</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = addresses.map(addr => `
+                <div class="address-card ${addr.isDefault ? 'default' : ''}">
+                    ${addr.isDefault ? '<div class="address-badge">DEFAULT</div>' : ''}
+                    <h3>${addr.label}</h3>
+                    <p>${addr.street}</p>
+                    <p>${addr.city} - ${addr.pincode}</p>
+                    <p>📞 ${addr.phone}</p>
+                    <div class="address-actions">
+                        <button class="btn-small" onclick="editAddress('${addr.id}')">Edit</button>
+                        <button class="btn-small danger" onclick="deleteAddress('${addr.id}')">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function deleteAddress(addressId) {
+            if (confirm('Are you sure you want to delete this address?')) {
+                await userSystem.deleteAddress(addressId);
+                loadAddresses();
+            }
+        }
+
+        async function loadOrders() {
+            const orders = await userSystem.fetchOrders();
+            const list = document.getElementById('orders-list');
+
+            if (!orders || orders.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h3>No Orders Yet</h3>
+                        <p>Start ordering delicious food from Suji Swad</p>
+                        <button class="btn-edit" onclick="window.location.href='index.html'">Browse Menu</button>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = orders.map(order => {
+                const statusClass = order.status === 'delivered' ? 'status-delivered' : 
+                                    order.status === 'pending' ? 'status-pending' : 'status-cancelled';
+                return `
+                    <div class="order-card">
+                        <div class="order-info">
+                            <h3>Order #${order._id}</h3>
+                            <p>Date: ${new Date(order.createdAt).toLocaleDateString()}</p>
+                            <p>Total: ₹${order.total.toFixed(2)}</p>
+                        </div>
+                        <span class="order-status ${statusClass}">${order.status.toUpperCase()}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function logout() {
+            userSystem.logout();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Policy - Suji Swad</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<nav class="sidebar-menu" id="sidebar-menu">
+    <div class="sidebar-header">
+        <button class="close-btn" id="close-menu-btn" aria-label="Close menu">×</button>
+        <button class="search-toggle-btn" id="open-search-btn-sidebar" aria-label="Open search">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+    <div class="sidebar-nav">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">Orders</a></li>
+            <li><a href="track.html">Track your order</a></li>
+            <li><a href="index.html#products">Products</a></li>
+            <li><a href="return.html">Return Policy</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="shipping.html">Shipping Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+    </div>
+    <div class="sidebar-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+</nav>
+
+<div class="search-bar-container" id="search-bar-container">
+    <div class="search-bar-content">
+        <input type="search" id="product-search-input" placeholder="Search products..." aria-label="Search products">
+        <button class="search-bar-close-btn" id="search-bar-close-btn" aria-label="Close search">×</button>
+    </div>
+</div>
+
+<header>
+    <div class="navbar">
+        <div class="nav-left">
+            <button class="menu-toggle-btn" id="open-menu-btn" aria-label="Open menu">
+                ☰
+            </button> 
+            <button class="search-toggle-btn" id="open-search-btn" aria-label="Open search">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        <div class="nav-center">
+            <a href="index.html" class="logo">
+                <img src="https://raw.githubusercontent.com/sankumardeep/website_pic/main/11zon_cropped.png" alt="Suji Swad Logo">
+            </a>
+        </div>
+        <div class="nav-right">
+            <a href="login.html" style="color: #333;"><i class="fas fa-user"></i></a>
+            <a href="cart.html" style="color: #333;"><i class="fas fa-shopping-bag"></i></a> 
+        </div>
+    </div>
+</header>
+
+<main class="policy-page-container">
+    <div class="policy-header">
+        <div class="policy-icon">
+            <i class="fas fa-shipping-fast"></i>
+        </div>
+        <h1>Shipping Policy</h1>
+        <p class="policy-subtitle">We deliver authentic traditional snacks to your doorstep with care and speed.</p>
+        <div class="policy-meta">
+            <span><i class="fas fa-calendar"></i> Last Updated: January 2025</span>
+            <span><i class="fas fa-truck"></i> Delivery: 5-7 Business Days</span>
+        </div>
+    </div>
+    
+    <div class="policy-content">
+        <section class="policy-section">
+            <div class="policy-card highlight">
+                <div class="policy-card-header">
+                    <i class="fas fa-clock"></i>
+                    <h2>Delivery Timeline</h2>
+                </div>
+                <p>All products will be delivered within <strong>5 to 7 working days</strong> based on your location.</p>
+                <div class="delivery-timeline">
+                    <div class="timeline-item-complete">
+                        <div class="timeline-icon-complete">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content-complete">
+                            <h4>Order Confirmed</h4>
+                            <p>Within 24 hours</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item-complete">
+                        <div class="timeline-icon-complete">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="timeline-content-complete">
+                            <h4>Processing & Packaging</h4>
+                            <p>1-2 business days</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item-complete">
+                        <div class="timeline-icon-complete">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="timeline-content-complete">
+                            <h4>In Transit</h4>
+                            <p>2-4 business days</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item-complete">
+                        <div class="timeline-icon-complete">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="timeline-content-complete">
+                            <h4>Delivered</h4>
+                            <p>Total: 5-7 business days</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="policy-section">
+            <div class="policy-card">
+                <div class="policy-card-header">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h2>Shipping Locations</h2>
+                </div>
+                <p>We currently ship to all major cities and towns across India. Delivery times may vary based on:</p>
+                <ul class="policy-list">
+                    <li>Your location (Metro cities: 5-6 days, Other cities: 6-7 days)</li>
+                    <li>Product availability</li>
+                    <li>Weather conditions</li>
+                    <li>Holiday seasons</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="policy-section">
+            <div class="policy-card">
+                <div class="policy-card-header">
+                    <i class="fas fa-rupee-sign"></i>
+                    <h2>Shipping Charges</h2>
+                </div>
+                <div class="shipping-charges-grid">
+                    <div class="shipping-charge-item">
+                        <i class="fas fa-truck"></i>
+                        <h4>Standard Delivery</h4>
+                        <p class="charge-amount">Calculated at checkout</p>
+                        <p class="charge-desc">Based on weight and location</p>
+                    </div>
+                    <div class="shipping-charge-item">
+                        <i class="fas fa-gift"></i>
+                        <h4>Free Shipping</h4>
+                        <p class="charge-amount">On orders above ₹500</p>
+                        <p class="charge-desc">Applicable to select locations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="policy-section">
+            <div class="policy-card">
+                <div class="policy-card-header">
+                    <i class="fas fa-box-open"></i>
+                    <h2>Packaging</h2>
+                </div>
+                <p>We take great care in packaging your orders to ensure products arrive fresh and intact:</p>
+                <ul class="policy-list">
+                    <li>Food-grade packaging materials</li>
+                    <li>Secure and tamper-proof seals</li>
+                    <li>Temperature-controlled packaging when needed</li>
+                    <li>Eco-friendly materials where possible</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="policy-section">
+            <div class="policy-card">
+                <div class="policy-card-header">
+                    <i class="fas fa-question-circle"></i>
+                    <h2>Tracking Your Order</h2>
+                </div>
+                <p>Once your order is shipped, you'll receive:</p>
+                <ul class="policy-list">
+                    <li>Email confirmation with tracking number</li>
+                    <li>SMS updates on major milestones</li>
+                    <li>Real-time tracking on our website</li>
+                </ul>
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    <p>You can track your order using the tracking number provided in your shipping confirmation email.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="policy-section">
+            <div class="policy-card highlight">
+                <div class="policy-card-header">
+                    <i class="fas fa-headset"></i>
+                    <h2>Need Help?</h2>
+                </div>
+                <p>If you have any questions about shipping, please contact us:</p>
+                <div class="contact-box">
+                    <div class="contact-methods">
+                        <a href="mailto:contact@sujiswad.com" class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>contact@sujiswad.com</span>
+                        </a>
+                        <a href="tel:+917668532062" class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 7668532062</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-column">
+            <h4>Suji Swad</h4>
+            <p>Authentic and pure products delivered to your doorstep. Experience the true taste of tradition.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="track.html">Track Order</a></li>
+                <li><a href="return.html">Return & Refund Policy</a></li>
+               <li><a href="faq.html">FAQ</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Get in Touch</h4>
+            <ul>
+                <li><i class="fas fa-map-marker-alt"></i> Village Samara, Fatehpur Sikri, Agra, 283110</li>
+                <li><i class="fas fa-phone"></i> +91 7668532062</li>
+                <li><a href="mailto:contact@sujiswad.com">contact@sujiswad.com</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Suji Swad. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
